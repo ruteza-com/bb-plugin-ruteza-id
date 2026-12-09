@@ -1,0 +1,82 @@
+{
+  "name": "bb-plugin-ruteza-id",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Профиль ID и выбранные данные Яндекса, GitHub, Telegram и BB для ваших агентов. Доступы под вашим контролем.",
+  "engines": {
+    "bb": ">=0.51.0",
+    "bbPluginSdk": ">=0.6.216"
+  },
+  "bb": {
+    "name": "Рутеза ID",
+    "description": "Профиль ID и выбранные данные Яндекса, GitHub, Telegram и BB для ваших агентов. Доступы под вашим контролем.",
+    "branding": {
+      "icon": "./icon.svg"
+    },
+    "server": "./server.ts",
+    "app": "./app.tsx"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@get-bb/plugin-sdk": "0.6.216",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "react": "^19.3.1",
+    "typescript": "^5.7.3",
+    "tsx": "^4.23.15"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Ruteza",
+    "url": "https://ruteza.com/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ruteza-com/bb-plugin-ruteza-id.git"
+  },
+  "homepage": "https://my.ruteza.com/my/интеграции/передача",
+  "bugs": {
+    "url": "https://github.com/ruteza-com/bb-plugin-ruteza-id/issues"
+  },
+  "keywords": [
+    "bb-plugin",
+    "ruteza",
+    "id",
+    "mcp",
+    "context",
+    "yandex",
+    "github",
+    "telegram"
+  ],
+  "scripts": {
+    "build": "bb plugin build .",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx test-disconnect.ts"
+  },
+  "files": [
+    "dist/server.js",
+    "dist/server.meta.json",
+    "dist/app.js",
+    "dist/app.css",
+    "dist/app.meta.json",
+    "README.md",
+    "PLUGIN_OVERVIEW.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "icon.svg",
+    "Изображения/"
+  ],
+  "bbMarketplace": {
+    "category": "memory-and-context",
+    "secondaryCategories": [
+      "tasks-and-workflows"
+    ],
+    "screenshots": [
+      "./Изображения/Настройки плагина.jpg",
+      "./Изображения/Код подключения.jpg"
+    ]
+  }
+}
