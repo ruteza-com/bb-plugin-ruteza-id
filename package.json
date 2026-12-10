@@ -1,6 +1,6 @@
 {
   "name": "bb-plugin-ruteza-id",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "private": true,
   "type": "module",
   "description": "Профиль ID и выбранные данные Яндекса, GitHub, Telegram и BB для ваших агентов. Доступы под вашим контролем.",
@@ -54,7 +54,7 @@
   "scripts": {
     "build": "bb plugin build .",
     "typecheck": "tsc --noEmit",
-    "test": "tsx test-disconnect.ts"
+    "test": "tsx test-disconnect.ts && tsx test-auth.ts"
   },
   "files": [
     "dist/server.js",
