@@ -32,4 +32,8 @@ BB 0.51.0 или новее, интернет и аккаунт Ruteza ID с н�
 
 Исходники плагина распространяются по MIT; условия подключённых сервисов и моделей действуют отдельно.
 
-[Открыть Ruteza ID](https://my.ruteza.com/my/интеграции/передача) · [Рутеза](https://ruteza.com/) · [Поддержка](https://ruteza.com/contacts.html)
+## Ссылки
+
+- [Открыть Ruteza ID](https://my.ruteza.com/my/%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B0%D1%86%D0%B8%D0%B8/%D0%BF%D0%B5%D1%80%D0%B5%D0%B4%D0%B0%D1%87%D0%B0)
+- [Рутеза](https://ruteza.com/)
+- [Поддержка](https://ruteza.com/contacts.html)
