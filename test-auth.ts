@@ -4,8 +4,8 @@ const original=globalThis.fetch;
 const initial=(expires=0)=>JSON.stringify({access_token:'old',refresh_token:'refresh-old',client_id:'client',expires,bb_id:'bb',name:'Тест'});
 function setup(value=initial()){
  let credential:string|null=value,rpc:any;const tools:Record<string,any>={};
- register({settings:{define:()=>({get:async()=>({idCredential:credential}),experimental_set:async(d:any)=>{credential=d.idCredential}})},rpc:{register:(_:any,h:any)=>{rpc=h}},agents:{registerTool:(tool:any)=>{tools[tool.name]=tool},contributeInstructions:()=>{}}} as any);
- return {status:()=>rpc.idStatus({}),value:()=>credential,call:(name:string,args:any)=>tools[name].execute(args,{signal:undefined})};
+ register({storage:{kv:{get:async()=> 'test-device',set:async()=>{}}},settings:{define:()=>({get:async()=>({idCredential:credential}),experimental_set:async(d:any)=>{credential=d.idCredential}})},rpc:{register:(_:any,h:any)=>{rpc=h}},agents:{registerTool:(tool:any)=>{tools[tool.name]=tool},contributeInstructions:()=>{}}} as any);
+ return {begin:()=>rpc.idBegin({name:'Тест'}),poll:()=>rpc.idPoll({}),status:()=>rpc.idStatus({}),value:()=>credential,call:(name:string,args:any)=>tools[name].execute(args,{signal:undefined})};
 }
 try{
  for(const failure of [503,429,400,'network','malformed']){
@@ -30,6 +30,23 @@ try{
   assert.deepEqual(methods,['tools/list:','tools/call:id_get_access']);
   assert.match(JSON.stringify(result),/application_not_granted/);
   assert.equal(h.value(),initial(JSON.parse(h.value()!).expires));
+ }
+ {
+  const h=setup(initial(Date.now()+3600000));let phase='old';let freshCalls=0;
+  globalThis.fetch=async(url,options)=>{
+   const path=String(url);
+   if(path.endsWith('/api/id/bb/pair'))return Response.json({pairing:'p',secret:'s',code:'TEST-CODE',expires_in:300,verification_uri:'https://my.ruteza.com/confirm'});
+   if(path.endsWith('/api/id/bb/poll')){phase='new';return Response.json({state:'connected',access_token:'fresh',refresh_token:'fresh-r',client_id:'client',expires_in:3600,bb_id:'bb'})}
+   if(path.endsWith('/oauth/token'))return Response.json({error:'invalid_grant'},{status:400});
+   if(phase==='old')return Response.json({error:'invalid_token'},{status:401});
+   assert.equal((options?.headers as any).Authorization,'Bearer fresh');freshCalls++;
+   return Response.json({result:{tools:[{name:'id_get_access'}]}});
+  };
+  await assert.rejects(h.call('ruteza_id_tools',{}));
+  await h.begin();await h.poll();
+  const response=await h.call('ruteza_id_tools',{});const data=JSON.parse(response.content[0].text);
+  assert.equal(data.tools[0].name,'id_get_access');assert.ok(Number.isFinite(Date.parse(data.checked_at)));assert.equal(freshCalls,1);
+  assert.equal(JSON.parse(h.value()!).access_token,'fresh');
  }
  console.log('Обновление авторизации: временные ошибки, неверный ответ, параллельные запросы и повтор после 401 — пройдено');
 }finally{globalThis.fetch=original}
